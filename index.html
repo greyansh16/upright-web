@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upright — Stable Bases &amp; Smart Bottles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Persistent Header (visible after pressing Continue or on any product view) -->
+  <header id="site-header" class="site-header hidden" aria-label="Primary Navigation">
+    <div class="header-inner">
+      <button type="button" id="header-logo-btn" class="brand-lockup" aria-label="Return to Upright main page">
+        <span id="header-logo-mark" class="brand-logo-sm" aria-hidden="true"></span>
+      </button>
+
+      <nav class="header-nav" aria-label="Main Navigation">
+        <button type="button" class="nav-pill" data-view="categories">All 5 Products</button>
+        <button type="button" class="nav-pill nav-pill-deal" data-view="deals">Holiday Deals</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span id="cart-count-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="global-preview-bar" class="global-preview-bar hidden" role="region" aria-label="Holiday preview banner"></div>
+
+  <main id="app-root">
+    <!-- 1. MAIN LANDING VIEW (Black background, BIG fancy Upright title at top, Continue in center, Logo at bottom) -->
+    <section id="view-landing" class="view view-landing active" aria-labelledby="landing-title">
+      <div class="landing-bg-decor" aria-hidden="true">
+        <div class="landing-spotlight"></div>
+      </div>
+
+      <div class="landing-vertical-shell">
+        <header class="landing-top">
+          <p class="landing-kicker">Stable Bases &amp; Smart Bottles</p>
+          <h1 id="landing-title" class="landing-title">Upright</h1>
+        </header>
+
+        <div id="landing-showcase" class="landing-showcase" aria-label="Upright Full Pack Smart Bottles"></div>
+
+        <div class="landing-center">
+          <p class="landing-subtitle">
+            Engineered to stand tall—attachable cup bases, expressive bottle designs, and smart hydration tracking.
+          </p>
+          <div class="landing-cta-row">
+            <button type="button" id="browse-btn" class="btn-primary btn-continue">
+              <span>Browse</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="deals-btn" class="btn-deal">
+              <span>Holiday Deals</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="landing-bottom">
+          <div id="landing-logo" class="landing-logo" aria-label="Upright Logo"></div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 2. FIVE PRODUCTS HUB VIEW -->
+    <section id="view-categories" class="view view-categories hidden" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <button type="button" id="back-to-home-btn" class="btn-link">
+              &larr; Back to Main Page
+            </button>
+            <h2 id="categories-heading" class="section-title">Choose Your Upright Setup</h2>
+            <p class="section-desc">
+              Explore our 5 product lines—from everyday bottles and snap-on cup bases to smart-chip hydration packs.
+            </p>
+          </div>
+        </div>
+
+        <div id="categories-grid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCT DETAIL / CUSTOMIZER + CATALOG VIEW -->
+    <section id="view-product" class="view view-product hidden" aria-labelledby="product-title">
+      <div class="container">
+        <div class="product-top-bar">
+          <button type="button" id="back-to-categories-btn" class="btn-link">
+            &larr; Back to 5 Products
+          </button>
+          <div id="product-breadcrumb" class="breadcrumb"></div>
+        </div>
+
+        <div id="product-workspace" class="product-workspace"></div>
+      </div>
+    </section>
+
+    <!-- 4. HOLIDAY DEALS VIEW (Dec 12 – Jan 2) -->
+    <section id="view-deals" class="view view-deals hidden" aria-labelledby="deals-heading">
+      <div class="container">
+        <div class="product-top-bar">
+          <button type="button" id="deals-back-home-btn" class="btn-link">
+            &larr; Back to Main Page
+          </button>
+          <button type="button" id="deals-browse-btn" class="btn-link">
+            Browse All 5 Products &rarr;
+          </button>
+        </div>
+
+        <div id="deals-workspace" class="deals-workspace"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHOPPING BAG DRAWER -->
+  <div id="cart-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="cart-drawer-header">
+      <h2 id="cart-drawer-title">Your Upright Bag</h2>
+      <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Close shopping bag">&times;</button>
+    </div>
+    <div id="cart-bag-view" class="cart-step-view">
+      <div id="cart-items-list" class="cart-items-list"></div>
+      <div class="cart-drawer-footer">
+        <div id="cart-tip-section" class="cart-tip-section hidden">
+          <div class="cart-tip-header">
+            <label for="cart-tip-input">Add a Tip</label>
+            <span class="cart-tip-range">$0.01 &ndash; $1,000,000,000,000,000</span>
+          </div>
+          <div class="cart-tip-presets" role="group" aria-label="Quick tip amounts">
+            <button type="button" class="tip-preset-btn active" data-tip-preset="0">No Tip</button>
+            <button type="button" class="tip-preset-btn" data-tip-preset="0.01">1&cent;</button>
+            <button type="button" class="tip-preset-btn" data-tip-preset="1">$1</button>
+            <button type="button" class="tip-preset-btn" data-tip-preset="5">$5</button>
+            <button type="button" class="tip-preset-btn" data-tip-preset="15%">15%</button>
+            <button type="button" class="tip-preset-btn" data-tip-preset="1000000000000000">$1Q</button>
+          </div>
+          <div class="cart-tip-input-wrap">
+            <span class="tip-currency-prefix">$</span>
+            <input
+              type="text"
+              inputmode="decimal"
+              id="cart-tip-input"
+              class="cart-tip-input"
+              placeholder="0.00 (up to 1,000,000,000,000,000.00)"
+              aria-label="Custom tip amount in dollars"
+            />
+          </div>
+          <p id="cart-tip-error" class="cart-tip-error hidden" role="alert"></p>
+        </div>
+
+        <div class="cart-totals-stack">
+          <div class="cart-sub-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0.00</strong>
+          </div>
+          <div id="cart-tip-row" class="cart-sub-row hidden">
+            <span>Tip</span>
+            <strong id="cart-tip-display">$0.00</strong>
+          </div>
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cart-grand-total">$0.00</strong>
+          </div>
+        </div>
+
+        <button type="button" id="checkout-btn" class="btn-primary btn-full">Proceed to Checkout</button>
+      </div>
+    </div>
+
+    <form id="cart-checkout-view" class="cart-step-view hidden" novalidate>
+      <div class="checkout-scroll-body">
+        <div class="checkout-section-group">
+          <h3 class="checkout-group-title">Contact Info</h3>
+          <div class="checkout-grid-2">
+            <label class="checkout-field">
+              <span>First Name <em class="req-star">*</em></span>
+              <input type="text" id="co-first-name" name="firstName" autocomplete="given-name" required placeholder="First name" />
+            </label>
+            <label class="checkout-field">
+              <span>Middle Name <small>(Optional)</small></span>
+              <input type="text" id="co-middle-name" name="middleName" autocomplete="additional-name" placeholder="Middle name" />
+            </label>
+          </div>
+          <label class="checkout-field">
+            <span>Last Name <em class="req-star">*</em></span>
+            <input type="text" id="co-last-name" name="lastName" autocomplete="family-name" required placeholder="Last name" />
+          </label>
+          <div class="checkout-grid-2">
+            <label class="checkout-field">
+              <span>Phone Number <em class="req-star">*</em></span>
+              <input type="tel" id="co-phone" name="phone" autocomplete="tel" required placeholder="(555) 123-4567" />
+            </label>
+            <label class="checkout-field">
+              <span>Emergency Phone Number <small>(Optional)</small></span>
+              <input type="tel" id="co-emergency-phone" name="emergencyPhone" placeholder="(555) 987-6543" />
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-section-group">
+          <h3 class="checkout-group-title">Shipping Address</h3>
+          <label class="checkout-field">
+            <span>Address <em class="req-star">*</em></span>
+            <input type="text" id="co-address" name="address" autocomplete="street-address" required placeholder="Street address, apt, suite" />
+          </label>
+          <div class="checkout-grid-2">
+            <label class="checkout-field">
+              <span>Town / City <small>(Optional)</small></span>
+              <input type="text" id="co-town" name="town" autocomplete="address-level2" placeholder="Town" />
+            </label>
+            <label class="checkout-field">
+              <span>County <small>(Optional)</small></span>
+              <input type="text" id="co-county" name="county" placeholder="County" />
+            </label>
+          </div>
+          <div class="checkout-grid-2">
+            <label class="checkout-field">
+              <span>State <em class="req-star">*</em></span>
+              <input type="text" id="co-state" name="state" autocomplete="address-level1" required placeholder="State" />
+            </label>
+            <label class="checkout-field">
+              <span>ZIP Code <em class="req-star">*</em></span>
+              <input type="text" id="co-zip" name="zip" autocomplete="postal-code" required placeholder="ZIP code" />
+            </label>
+          </div>
+          <label class="checkout-field">
+            <span>Country <small>(Optional)</small></span>
+            <input type="text" id="co-country" name="country" autocomplete="country-name" placeholder="Country" />
+          </label>
+        </div>
+
+        <p id="checkout-form-error" class="cart-tip-error hidden" role="alert"></p>
+      </div>
+
+      <div class="cart-drawer-footer">
+        <div class="cart-totals-stack">
+          <div class="cart-total-row">
+            <span>Order Total</span>
+            <strong id="checkout-summary-total">$0.00</strong>
+          </div>
+        </div>
+        <div class="checkout-footer-actions">
+          <button type="button" id="checkout-back-btn" class="btn-secondary btn-sm">&larr; Back</button>
+          <button type="submit" id="checkout-submit-btn" class="btn-primary">Complete Order</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js" defer></script>
+  <script src="graphics.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
